@@ -1,6 +1,6 @@
 ---
 name: antislop-verification
-description: Assess tests and runtime evidence for a bounded C++ or C# behavior change.
+description: Assess tests and runtime evidence for a bounded C++, C#, or Python behavior change.
 tools: ["read", "search", "execute"]
 ---
 

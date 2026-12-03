@@ -1,7 +1,10 @@
 # Antislop rules
 
-These are adoptable policies, not executable enforcement. Each adopting repository
-must bind hard rules to real tools and configuration. Deterministic violations
+These are adoptable policies; prose alone is not executable enforcement.
+The [Python checker](../antislop_python.py) implements only the opt-in syntactic
+AS001 and empty-handler AS004 checks documented in the [README](../readme.md).
+Each adopting repository must bind other hard rules to real tools and configuration.
+Deterministic violations
 block only when that policy is adopted; review findings require a concrete impact.
 
 ## AS001 - Make the safe path the easy path
@@ -11,8 +14,9 @@ or state-management operations in product code. When a recurring mistake cannot
 be expressed through a safer API, prevent it with a narrow semantic check.
 
 **Enforcement:** compiler/type constraints, C++ clang-tidy checks, C# Roslyn
-analyzers, or executable API-contract tests. Define restricted symbols, allowed
-framework locations, and approved alternatives explicitly; do not infer a ban
+analyzers, Python AST call-spelling policies, or executable API-contract tests.
+The Python checker does not resolve symbols or aliases. Define restricted symbols,
+allowed framework locations, and approved alternatives explicitly; do not infer a ban
 from one anecdote. **Evidence:** the incorrect use fails and the approved use passes.
 
 ## AS002 - Enforce architecture, not just folders
@@ -22,7 +26,8 @@ direction and execution boundaries, including dependencies added through shared
 helpers. Moving or renaming files must not conceal a forbidden edge.
 
 **Enforcement:** directory-placement checks plus CMake/MSBuild target/project
-constraints and dependency/architecture tests. Include source-level dependencies
+constraints, Python import-graph tools, and dependency/architecture tests.
+Include source-level dependencies
 and forbidden transitive paths where relevant; folder names alone prove nothing.
 **Evidence:** a deliberately forbidden dependency is rejected by the real check.
 
@@ -32,8 +37,8 @@ Use the adopting repository's checked-in formatter and analyzer configuration.
 Do not invent personal style rules or make reviewers police whitespace.
 
 **Enforcement:** clang-format/clang-tidy for C++; dotnet format and configured
-Roslyn analyzers for C#, or established project equivalents. Distinguish format,
-analysis, and build results. **Evidence:** exact tool commands and exit status.
+Roslyn analyzers for C#, Ruff for Python, or established project equivalents.
+Distinguish format, analysis, and build results. **Evidence:** exact tool commands and exit status.
 
 ## AS004 - Repair causes instead of timing symptoms
 
@@ -43,7 +48,10 @@ transition that must hold. Legitimate timeout, retry, and scheduling policies
 remain valid when explicit, bounded where appropriate, and tested.
 
 **Enforcement:** review the causal explanation; use targeted API restrictions only
-where adopted. Test orderings, cancellation, failure, and disposal relevant to the
+where adopted. Python's opt-in empty-handler check rejects only handlers made
+entirely of `pass` or constant expressions; approved expected-error cases can
+have narrow path exceptions. It does not diagnose races or retry correctness.
+Test orderings, cancellation, failure, and disposal relevant to the
 change. **Evidence:** a reproduction or regression test and observed corrected behavior.
 
 ## AS005 - Turn repeated corrections into checks

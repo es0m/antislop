@@ -2,9 +2,12 @@
 
 ## Purpose and current state
 
-Antislop adapts the video lessons into reusable C++/C# rules and review agents.
+Antislop adapts the video lessons into reusable C++/C#/Python rules and review agents.
 Read [readme.md](readme.md) and [rules/antislop.md](rules/antislop.md).
-This repository currently contains instructions, not a working linter or CI gates.
+This repository includes a narrow Python AST checker; C++/C# checks are guidance.
+No CI gates are installed. For Python changes run
+`python -m unittest discover -s tests -v`, `ruff check .`, `ruff format --check .`, and
+`python .\antislop_python.py --root . --policy python-policy.json`.
 Never describe a documented policy, proposed command, or agent opinion as enforcement.
 
 ## Implementation workflow
@@ -33,7 +36,7 @@ Never describe a documented policy, proposed command, or agent opinion as enforc
   language-specific policies as adaptations, not quotes from the speaker.
 - Prefer short, actionable instructions. Do not add a universal comment ban,
   arbitrary style restrictions, or mandatory formal verification.
-- For future tooling, implement the checker contract in `readme.md`. Resolve
+- For tooling, implement the checker contract in `readme.md`. Resolve
   target paths against the explicit root, respect exclusions, and fail visibly
   on invalid policies or missing required tools. Never report regex matching as
   semantic C++/C# dependency or symbol analysis.

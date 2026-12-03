@@ -41,11 +41,12 @@ Automatic captions contain recognition errors; prefer the talk page for names.
   stabilize the edit/check/verify loop before scaling agent orchestration.
   Automating a faulty loop amplifies the cost of repairs.
 
-## Deliberate C++/C# adaptations
+## Deliberate C++/C#/Python adaptations
 
 The [rules](../rules/antislop.md) are this repository's adaptation, not verbatim
 speaker prescriptions. The talk demonstrates an Electron/React system; it does
-not prescribe CMake, Roslyn, a C++ ownership model, or a C# project structure.
+not prescribe CMake, Roslyn, Ruff, a Python AST checker, a C++ ownership model,
+or a C# project structure.
 
 Use target/project boundaries in place of Electron directories, safe ownership
 and scheduling APIs in place of product-level escape hatches, and the project's

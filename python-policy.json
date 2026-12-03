@@ -1,0 +1,19 @@
+{
+  "exclude": [".git", ".venv", "__pycache__", ".ruff_cache"],
+  "restricted_calls": [
+    {
+      "callee": "eval",
+      "alternative": "Use a parser for the expected data format.",
+      "allow": []
+    },
+    {
+      "callee": "exec",
+      "alternative": "Use explicit functions or a validated command dispatch table.",
+      "allow": []
+    }
+  ],
+  "swallowed_exceptions": {
+    "enabled": true,
+    "allow": []
+  }
+}

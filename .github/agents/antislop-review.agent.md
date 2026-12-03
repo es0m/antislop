@@ -1,6 +1,6 @@
 ---
 name: antislop-review
-description: Review scoped C++ and C# changes against antislop rules and verification evidence.
+description: Review scoped C++, C#, and Python changes against antislop rules and verification evidence.
 tools: ["read", "search", "execute", "agent"]
 ---
 
@@ -33,6 +33,10 @@ question only, delegate architecture to `antislop-architecture` or evidence
 assessment to `antislop-verification`. Give exact scope, allowed commands, rule
 IDs, and a stop condition. Do not delegate overlapping work or spawn a review swarm.
 These profiles may also be invoked individually as subagents by another parent.
+
+For Python, use the adopting project's actual Ruff/type-check/test commands and
+any explicitly adopted AST policy. Do not equate call-spelling checks with symbol
+resolution or import-graph enforcement.
 
 ## Output
 
